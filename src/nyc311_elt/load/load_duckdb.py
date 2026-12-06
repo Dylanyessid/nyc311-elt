@@ -16,9 +16,7 @@ def load_raw(settings: Settings) -> int:
     con = duckdb.connect(str(path))
 
     con.execute("CREATE SCHEMA IF NOT EXISTS raw")
-    # hive_partitioning=false a propósito: la columna de partición se llama igual
-    # que created_date del Parquet y la sobrescribe, perdiendo la hora
-    # (2026-09-15T01:12:16 -> 2026-09-15).
+    
     con.execute(
         f"CREATE OR REPLACE TABLE raw.service_requests AS SELECT * FROM read_parquet('{parquet_glob}', hive_partitioning = false)"
     )

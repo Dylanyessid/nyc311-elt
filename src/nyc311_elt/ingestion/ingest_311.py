@@ -19,6 +19,7 @@ from nyc311_elt.config import (
     PAGE_SIZE,
     READ_TIMEOUT,
     RESOURCE_URL,
+    SELECT,
     Settings,
 )
 from nyc311_elt.http_client import get_with_retries
@@ -48,6 +49,7 @@ def normalize_rows(rows: list[dict]) -> tuple[list[dict], set[str]]:
 def build_params(target_date: date, offset: int) -> dict[str, str | int]:
     end_date = target_date + timedelta(days=1)
     return {
+        "$select": SELECT,
         "$where": f"{DATE_FIELD} >= '{target_date.isoformat()}T00:00:00' AND {DATE_FIELD} < '{end_date.isoformat()}T00:00:00'",
         "$limit": PAGE_SIZE,
         "$offset": offset,
@@ -86,7 +88,7 @@ def add_metadata(rows: list[dict], target_date: date) -> list[dict]:
 def write_partition(rows, target_date, settings: Settings):
     table = pa.Table.from_pylist(rows, schema=SCHEMA)
     destiny = (
-        settings.data_dir / "raw" / "nyc311" / f"created_date={target_date.isoformat()}"
+        settings.data_dir / "raw" / "nyc311" / f"updated_date={target_date.isoformat()}"
     )
     temp = destiny.with_name(destiny.name + "__tmp")
 

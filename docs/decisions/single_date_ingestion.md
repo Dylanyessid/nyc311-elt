@@ -1,8 +1,10 @@
-# Ingesta de un solo día
+## Ingesta de un solo día
 
-Ya que la decisión del LAG del Socrata obligaría a calcular una ventana móvil de fechas para la ingesta de datos, se decidió que la ingesta se hará por fecha y procesará los datos de esa fecha (1 día).
-El orquestador (Airflow) decidiría cuál es la fecha y el script es quien lo procesa en base a esa fecha
+**Estado:** Aceptado.
 
-Las razones son por simplicidad en la construcción del pipeline inicial, poder volver a procesar un día si falla y separación de reponsabilidades en cuanto a la decisión de la fecha y la de procesar los datos de dicha fecha.
+Cada corrida necesita procesar más de un día de `:updated_at` (el margen de reproceso de 1–2 días, ver [carga incremental por :updated_at](incremental_update.md)). Se decidió que el script procese un solo día por ejecución.
+El orquestador (Airflow) decide qué fechas procesar y el script procesa la fecha que recibe.
+
+Las razones son por simplicidad en la construcción del pipeline inicial, poder volver a procesar un día si falla y separación de responsabilidades en cuanto a la decisión de la fecha y la de procesar los datos de dicha fecha.
 
 El coste es que si se quisiera hacer backfill se debería ejecutar el script en loop.

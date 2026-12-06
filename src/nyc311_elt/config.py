@@ -7,9 +7,14 @@ BASE_URL = "https://data.cityofnewyork.us"
 RESOURCE_ID = "erm2-nwe9"
 RESOURCE_URL = f"{BASE_URL}/resource/{RESOURCE_ID}.json"
 
+SELECT = "*, :updated_at AS updated_at"
+
+
 MIN_DATE = date(2020, 1, 1)
 
-DATE_FIELD = "created_date"
+# Campo de sistema de Socrata; sus literales se interpretan en UTC,
+# así que cada "día" de ingesta es un día UTC.
+DATE_FIELD = ":updated_at"
 
 ORDER_FIELD = "unique_key"
 
@@ -17,7 +22,9 @@ PAGE_SIZE = 50_000
 
 
 CONNECT_TIMEOUT = 10.0
-READ_TIMEOUT = 60.0
+# Filtrar por :updated_at y ordenar por unique_key tarda ~66 s en Socrata
+# (medido 2026-12-06; sin $order tarda ~6 s). Se deja margen sobre eso.
+READ_TIMEOUT = 120.0
 
 MAX_RETRIES = 5
 BACKOFF_BASE = 1.0
@@ -81,6 +88,7 @@ COLUMNS: tuple[str, ...] = (
     "taxi_company_borough",
     "taxi_pick_up_location",
     "unique_key",
+    "updated_at",
     "vehicle_type",
     "x_coordinate_state_plane",
     "y_coordinate_state_plane",
