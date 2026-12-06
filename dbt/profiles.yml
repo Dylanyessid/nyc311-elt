@@ -3,5 +3,6 @@ nyc311:
   outputs:
     dev:
       type: duckdb
-      path: ../data/warehouse/nyc311.duckdb
+      # Ruta relativa al directorio dbt/. Sobrescribible para CI u otros entornos.
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/warehouse/nyc311.duckdb') }}"
       threads: 4

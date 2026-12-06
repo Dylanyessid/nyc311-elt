@@ -28,3 +28,5 @@ dbt/logs/
 logs/
 .pytest_cache/
 .ruff_cache/
+# dbt local user id
+dbt/.user.yml

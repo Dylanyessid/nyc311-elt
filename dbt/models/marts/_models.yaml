@@ -4,4 +4,4 @@ models:
   - name: dim_agency
     columns:
       - name: agency
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
