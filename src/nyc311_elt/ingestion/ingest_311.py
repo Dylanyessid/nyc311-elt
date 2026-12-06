@@ -118,6 +118,11 @@ def main():
         data = fetch_data(client, target_date)
 
     normalized_data, unknown_columns = normalize_rows(data)
+
+    if len(unknown_columns) > 0:
+        unknown_columns_text = ", ".join(unknown_columns)
+        logger.warning("Unknown columns: " + unknown_columns_text)
+
     rows_with_metadata = add_metadata(normalized_data, target_date)
     write_partition(rows_with_metadata, target_date, settings)
 
