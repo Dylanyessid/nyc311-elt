@@ -1,6 +1,8 @@
-from nyc311_elt.config import Settings
-import duckdb
 import logging
+
+import duckdb
+
+from nyc311_elt.config import Settings
 
 logger = logging.getLogger(__name__)
 

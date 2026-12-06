@@ -1,8 +1,7 @@
-from datetime import date
 import os
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
-
 
 BASE_URL = "https://data.cityofnewyork.us"
 RESOURCE_ID = "erm2-nwe9"

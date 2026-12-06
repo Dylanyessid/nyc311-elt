@@ -1,6 +1,6 @@
 import httpx
 import pytest
-import logging
+
 from nyc311_elt.http_client import get_with_retries
 
 
@@ -11,7 +11,6 @@ def test_reintenta_en_503_y_termina_con_exito():
         httpx.Response(503),
         httpx.Response(200, json=[{"unique_key": "1"}]),
     ]
-    
 
     def handler(request: httpx.Request) -> httpx.Response:
         llamadas.append(request)
@@ -25,6 +24,7 @@ def test_reintenta_en_503_y_termina_con_exito():
 
     assert resultado == [{"unique_key": "1"}]
     assert len(llamadas) == 3
+
 
 def test_not_retry_at_400_code():
     llamadas = []

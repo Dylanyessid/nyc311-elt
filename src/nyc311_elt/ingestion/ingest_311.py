@@ -1,24 +1,27 @@
-from nyc311_elt.config import (
-    RESOURCE_URL,
-    ORDER_FIELD,
-    PAGE_SIZE,
-    DATE_FIELD,
-    COLUMNS,
-    COLUMNS_SET,
-    METADATA_COLUMNS,
-    Settings,
-    READ_TIMEOUT,
-    CONNECT_TIMEOUT,
-)
-from nyc311_elt.http_client import get_with_retries
-from datetime import date, timedelta, datetime, timezone
+import argparse
+import json
 import logging
+import os
+import shutil
+from datetime import UTC, date, datetime, timedelta
+
 import httpx
 import pyarrow as pa
-import json
-import os, shutil
 import pyarrow.parquet as pq
-import argparse
+
+from nyc311_elt.config import (
+    COLUMNS,
+    COLUMNS_SET,
+    CONNECT_TIMEOUT,
+    DATE_FIELD,
+    METADATA_COLUMNS,
+    ORDER_FIELD,
+    PAGE_SIZE,
+    READ_TIMEOUT,
+    RESOURCE_URL,
+    Settings,
+)
+from nyc311_elt.http_client import get_with_retries
 
 SCHEMA = pa.schema([(name, pa.string()) for name in COLUMNS + METADATA_COLUMNS])
 logger = logging.getLogger(__name__)
@@ -71,7 +74,7 @@ def fetch_data(client: httpx.Client, target_date: date) -> list[dict]:
 
 def add_metadata(rows: list[dict], target_date: date) -> list[dict]:
 
-    ingested_at = datetime.now(timezone.utc).isoformat()
+    ingested_at = datetime.now(UTC).isoformat()
     partition_date = target_date.isoformat()
     for row in rows:
         row["_ingested_at"] = ingested_at
