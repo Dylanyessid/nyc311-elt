@@ -5,3 +5,18 @@ models:
     columns:
       - name: agency
         data_tests: [unique, not_null]
+  - name: fct_service_requests
+    columns:
+      - name: service_request_id
+        data_tests:
+          - unique
+          - not_null
+      - name: agency
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: 
+                to: ref('dim_agency')
+                field: agency
+      - name: is_invalid_resolution
+        description: Column that defines if a request has an invalid closed date compared with its open date. NULL when the request is still open (no resolution to evaluate). To exclude only invalid rows, filter with is_invalid_resolution is not true. 

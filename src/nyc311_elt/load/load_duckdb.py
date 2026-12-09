@@ -16,7 +16,7 @@ def load_raw(settings: Settings) -> int:
     con = duckdb.connect(str(path))
 
     con.execute("CREATE SCHEMA IF NOT EXISTS raw")
-    
+
     con.execute(
         f"CREATE OR REPLACE TABLE raw.service_requests AS SELECT * FROM read_parquet('{parquet_glob}', hive_partitioning = false)"
     )
