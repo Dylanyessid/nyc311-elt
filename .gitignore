@@ -30,3 +30,7 @@ logs/
 .ruff_cache/
 # dbt local user id
 dbt/.user.yml
+
+#Airflow
+airflow/config/airflow.cfg
+airflow/logs/

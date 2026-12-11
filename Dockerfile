@@ -1,7 +1,10 @@
 FROM apache/airflow:3.4.0
 
 USER root
-RUN mkdir -p /opt/nyc311-venv && chown airflow:root /opt/nyc311-venv
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gzip \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/nyc311-venv && chown airflow:root /opt/nyc311-venv
 USER airflow
 
 ENV UV_PROJECT_ENVIRONMENT=/opt/nyc311-venv \
