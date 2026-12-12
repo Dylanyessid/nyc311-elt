@@ -45,7 +45,9 @@ final as (
         community_board, 
         council_district, 
         police_precinct, 
-        bbl
+        bbl,
+        updated_at,
+        _ingested_at
     FROM resolution
 )
 
